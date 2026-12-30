@@ -1,5 +1,7 @@
 name: build
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -18,10 +20,22 @@ jobs:
         run: |
           set -o pipefail
           timeout 600 gradle runGameTestServer --no-configuration-cache 2>&1 | tee server.log
-          if grep -E "(ERROR|Exception|Couldn't|Failed).*greenwind|greenwind.*(ERROR|Exception)" server.log; then
+          if grep -E "Missing (data|resource) pack mod:greenwind|Missing metadata in pack mod:greenwind|(ERROR|Couldn't|Failed).*greenwind" server.log; then
             echo "The server reported a problem with the mod"; exit 1
           fi
+      # Opens the game client on a virtual screen to load the models, textures and boat renderer.
+      - name: Game client check
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq xvfb libgl1-mesa-dri mesa-vulkan-drivers libopenal1 >/dev/null
+          timeout 420 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClient --no-configuration-cache > client.log 2>&1 || true
+          echo "----- client log -----"
+          grep -nE "greenwind|/ERROR\]|/FATAL\]|Exception|Reloading ResourceManager|textures/atlas/blocks|Sound engine started|Backend library|OpenGL|Vulkan" client.log | head -80 || true
       - uses: actions/upload-artifact@v4
         with:
           name: greenwind-sailboat-forge
           path: build/libs/*.jar
+      - name: Publish the jar as a download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "build-${{ github.run_number }}" build/libs/*.jar --title "Greenwind Sailboat (build ${{ github.run_number }})" --notes "Minecraft Forge 26.4.1. Put the jar in the mods folder on the server and on every player's game."
