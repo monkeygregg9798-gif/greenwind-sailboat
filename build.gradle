@@ -18,6 +18,7 @@ minecraft {
         register('server') {
             args '--nogui'
         }
+        register('gameTestServer')
     }
 }
 

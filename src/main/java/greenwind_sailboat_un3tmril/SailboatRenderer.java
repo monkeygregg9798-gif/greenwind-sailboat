@@ -44,6 +44,7 @@ public final class SailboatRenderer extends EntityRenderer<SailboatEntity, Sailb
         state.steer = boat.steerAmount(partialTick);
         state.speed = boat.speedAmount(partialTick);
         state.surge = boat.surgeAmount(partialTick);
+        state.windSide = Mth.sin((Wind.yaw(boat.level()) - state.yRot) * Mth.DEG_TO_RAD);
     }
 
     @Override
@@ -61,8 +62,8 @@ public final class SailboatRenderer extends EntityRenderer<SailboatEntity, Sailb
         poseStack.rotateDegrees(Axis.ZP, Mth.sin(time) * 1.4F + speed * 2.5F + state.surge * 3.0F);
         poseStack.translate(-2.5, Mth.sin(time * 1.3F) * 0.035 + Mth.sin(time * 6.0F) * speed * 0.025, -2.5);
 
-        // Sails swing out in turns and flutter; the flutter calms as they fill with speed.
-        float sailAngle = steer * 16.0F + Mth.sin(time * 1.7F) * (2.5F - speed * 1.5F)
+        // Sails swing away from the wind and in turns, and flutter less as they fill with speed.
+        float sailAngle = -state.windSide * 25.0F + steer * 8.0F + Mth.sin(time * 1.7F) * (2.5F - speed * 1.5F)
                 + Mth.sin(time * 9.0F) * speed * 0.7F;
         float rudderAngle = steer * 28.0F;
 
@@ -91,7 +92,7 @@ public final class SailboatRenderer extends EntityRenderer<SailboatEntity, Sailb
     }
 
     @Override
-    protected AABB getBoundingBoxForCulling(SailboatEntity boat) {
+    protected AABB getBoundingBoxForCulling(SailboatEntity boat, float partialTick) {
         return boat.getBoundingBox().inflate(2.5, 4.2, 2.5);
     }
 }

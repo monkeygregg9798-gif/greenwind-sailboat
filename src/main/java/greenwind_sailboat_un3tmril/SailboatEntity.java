@@ -12,7 +12,6 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 
 public final class SailboatEntity extends AbstractBoat {
-    private static final double SPEED_BOOST = 1.022;
 
     /** Seat positions as {sideways, forward}, in blocks. Stern pair first, so the driver sits by the tiller. */
     private static final double[][] SEATS = {{-0.28, -0.97}, {0.28, -0.97}, {-0.28, 1.03}, {0.28, 1.03}};
@@ -47,10 +46,12 @@ public final class SailboatEntity extends AbstractBoat {
         super.tick();
         if (getControllingPassenger() != null && isOnWater()) {
             // Water drag keeps 90% of the speed each tick and a vanilla boat adds 0.04, topping out at
-            // 0.40 blocks/tick (8 blocks/s). This boost raises that to about 0.51 (10 blocks/s).
-            // It must stay below 1 / 0.9, or the boat would keep speeding up after you let go.
+            // 8 blocks/s. The wind boosts that to about 9.5 across the wind and 11.6 with it behind you.
+            // Straight into the wind gives no boost, so this boat is never slower than a vanilla one.
+            // The boost must stay below 1 / 0.9, or the boat would keep speeding up after you let go.
             Vec3 motion = getDeltaMovement();
-            setDeltaMovement(motion.x * SPEED_BOOST, motion.y, motion.z * SPEED_BOOST);
+            double boost = 1.0 + 0.016 * (1.0 + Wind.alignment(getYRot(), Wind.yaw(level())));
+            setDeltaMovement(motion.x * boost, motion.y, motion.z * boost);
         }
         if (level().isClientSide()) {
             tickAnimation();
@@ -100,10 +101,10 @@ public final class SailboatEntity extends AbstractBoat {
         oldSteer = steer;
         oldSpeed = speed;
         oldSurge = surge;
-        steer += (Mth.clamp(turn / 4.0F, -1.0F, 1.0F) - steer) * 0.2F;
-        speed += (Mth.clamp((float) (moved / 0.5), 0.0F, 1.0F) - speed) * 0.1F;
+        steer += (Math.clamp(turn / 4.0F, -1.0F, 1.0F) - steer) * 0.2F;
+        speed += (Math.clamp((float) (moved / 0.5), 0.0F, 1.0F) - speed) * 0.1F;
         // Positive while speeding up, negative while slowing down.
-        surge += (Mth.clamp((speed - oldSpeed) * 25.0F, -1.0F, 1.0F) - surge) * 0.15F;
+        surge += (Math.clamp((speed - oldSpeed) * 25.0F, -1.0F, 1.0F) - surge) * 0.15F;
         spawnWake(moved);
     }
 

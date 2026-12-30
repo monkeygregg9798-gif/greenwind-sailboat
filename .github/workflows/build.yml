@@ -13,6 +13,14 @@ jobs:
         with:
           gradle-version: '9.7.1'
       - run: gradle build --no-configuration-cache
+      # Starts the mod on a game-test server, which runs as a dedicated server.
+      - name: Dedicated server check
+        run: |
+          set -o pipefail
+          timeout 600 gradle runGameTestServer --no-configuration-cache 2>&1 | tee server.log
+          if grep -E "(ERROR|Exception|Couldn't|Failed).*greenwind|greenwind.*(ERROR|Exception)" server.log; then
+            echo "The server reported a problem with the mod"; exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: greenwind-sailboat-forge
