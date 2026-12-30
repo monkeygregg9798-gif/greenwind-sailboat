@@ -7,6 +7,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
@@ -20,8 +21,9 @@ public final class SailboatItem extends Item {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        HitResult hit = player.pick(5.0, 0.0F, true);
-        if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK) {
+        // Same aim check as the vanilla boat: where the player is looking right now.
+        BlockHitResult blockHit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.ANY);
+        if (blockHit.getType() != HitResult.Type.BLOCK) {
             return InteractionResult.PASS;
         }
         BlockPos pos = blockHit.getBlockPos();
