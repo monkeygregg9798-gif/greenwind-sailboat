@@ -3,7 +3,7 @@
 A four-seat sailboat for a sailing server.
 
 - The wind slowly turns around the compass and is the same for everyone.
-- About 11.6 blocks/s with the wind behind you, 9.5 across it, 8 (vanilla boat speed) straight into it.
+- About 11.2 blocks/s with the wind behind you, 9.3 across it, 8 (vanilla boat speed) straight into it.
 - Sails swing away from the wind, and everyone aboard sees the wind and speed above the hotbar.
 
 **The server and every player** need Forge 26.4.1 (68.0.2 or newer 68.x) and the same jar.
