@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[68,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="greenwind_sailboat"
+version="1.0.0"
+displayName="Greenwind Sailboat"
+authors="gregg3g using CreativeMode.net"
+description="A four-passenger sailboat. Install on both the server and every player's game."
+
+[[dependencies.greenwind_sailboat]]
+    modId="forge"
+    mandatory=true
+    versionRange="[68,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.greenwind_sailboat]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.4.1,27.1)"
+    ordering="NONE"
+    side="BOTH"

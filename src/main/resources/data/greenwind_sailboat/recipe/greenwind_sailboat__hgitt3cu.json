@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ABA",
+    "AAA",
+    " C "
+  ],
+  "key": {
+    "A": "#minecraft:planks",
+    "B": "minecraft:white_wool",
+    "C": "minecraft:oak_boat"
+  },
+  "result": {
+    "id": "greenwind_sailboat:greenwind_sailboat"
+  }
+}
