@@ -1,0 +1,128 @@
+Configuration on demand is an incubating feature.
+
+> Configure project :
+Minecraft Maven is up-to-date, took 0:00.800
+
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :slimeLauncherMetadataForForge FROM-CACHE
+
+> Task :runGameTestServer
+Slime Launcher setup is up-to-date, took 241ms
+Launching using main class: net.minecraftforge.bootstrap.ForgeBootstrap
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by net.minecraftforge.unsafe.UnsafeHacks (file:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/unsafe/0.9.2/33bad02861cabd77c54a8c9d1205e8638bbbbb4f/unsafe-0.9.2.jar)
+WARNING: Please consider reporting this to the maintainers of class net.minecraftforge.unsafe.UnsafeHacks
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in module com.sun.jna (jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.19.1-mojang/59e5a15d6668ae720cd25c3623e7a0fd95c18388/jna-5.19.1-mojang.jar!/)
+WARNING: Use --enable-native-access=com.sun.jna to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in module org.jline.nativ (jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-native/3.25.1/7f58e474f7d94db5bf87b1fddf4fa646475779f2/jline-native-3.25.1.jar!/)
+WARNING: Use --enable-native-access=org.jline.nativ to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-30T10:29:14.409601556Z main WARN Advanced terminal features are not available in this environment
+[10:29:14] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--gameDir, ., --launchTarget, forge_userdev_server_gametest]
+[10:29:14] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS
+[10:29:14] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.2.6 starting: java version 25.0.5.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
+[10:29:14] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /home/runner/work/greenwind-sailboat/greenwind-sailboat/run/config/fml.toml is not correct. Correcting
+[10:29:14] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[10:29:14] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[10:29:14] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[10:29:14] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[10:29:14] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forge_userdev_server_gametest
+[10:29:14] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.7/8ab114ac385e6dbdad5efafe28aba4df8120915f/mixin-0.8.7.jar!/ Service=ModLauncher Env=SERVER
+[10:29:16] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[10:29:16] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forge_userdev_server_gametest' with arguments [--gameDir, .]
+[10:29:16] [main/INFO] [minecraft/GameTestMainUtil]: Running GameTestMain with cwd '/home/runner/work/greenwind-sailboat/greenwind-sailboat/run', universe path 'gametestserver'
+[10:29:21] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 68.0.2, for MC 26.4.1 with MCP 20261217.124356
+[10:29:21] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v68.0.2 Initialized
+[10:29:21] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Opening jdk.naming.dns/com.sun.jndi.dns to java.naming
+[10:29:21] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/greenwind-sailboat/greenwind-sailboat/run/config/forge-common.toml is not correct. Correcting
+[10:29:21] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key general was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[10:29:21] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key general.logLegacyTagWarnings was corrected from null to its default, OFF. 
+[10:29:21] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key general.channelListLimit was corrected from null to its default, 1024. 
+[10:29:22] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[10:29:23] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: BETA_OUTDATED Current: 68.0.2 Target: 68.0.4
+[10:29:23] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/greenwind-sailboat/greenwind-sailboat/.gradle/mavenizer/repo/net/minecraftforge/forge/26.4.1-68.0.2/forge-26.4.1-68.0.2.jar%230!/assets/.mcassetsroot' uses unexpected schema
+[10:29:23] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/greenwind-sailboat/greenwind-sailboat/.gradle/mavenizer/repo/net/minecraftforge/forge/26.4.1-68.0.2/forge-26.4.1-68.0.2.jar%230!/data/.mcassetsroot' uses unexpected schema
+[10:29:25] [Worker-Main-3/INFO] [minecraft/AdvancementTree]: Loaded 1920 advancements
+[10:29:25] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file gametestserver/gametestworld/serverconfig/forge-server.toml is not correct. Correcting
+[10:29:25] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[10:29:25] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[10:29:25] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[10:29:25] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[10:29:25] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[10:29:25] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[10:29:25] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Selecting global world spawn...
+[10:29:26] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[10:29:26] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 100%
+[10:29:26] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 589 ms
+[10:29:26] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[10:29:26] [Server thread/INFO] [gr.SelfTest/]: GREENWIND SELFTEST running on DEDICATED_SERVER
+[10:29:26] [Server thread/INFO] [gr.SelfTest/]: GREENWIND SELFTEST ok: crafting recipe is loaded
+[10:29:26] [Server thread/INFO] [gr.SelfTest/]: GREENWIND SELFTEST ok: boat can be created
+[10:29:26] [Server thread/INFO] [gr.SelfTest/]: GREENWIND SELFTEST ok: boat can be placed in the world
+[10:29:26] [Server thread/INFO] [gr.SelfTest/]: GREENWIND SELFTEST ok: exactly four riders fit (got 4)
+[10:29:26] [Server thread/INFO] [gr.SelfTest/]: GREENWIND SELFTEST ok: boat survives ticking
+[10:29:26] [Server thread/INFO] [gr.SelfTest/]: GREENWIND SELFTEST ok: boat can be broken
+[10:29:26] [Server thread/INFO] [gr.SelfTest/]: GREENWIND SELFTEST PASS
+[10:29:26] [Server thread/INFO] [minecraft/GameTestServer]: 1 tests are now running at position -7287723, 4, -981888!
+[10:29:27] [Server thread/INFO] [minecraft/GameTestRunner]: Running test environment 'minecraft:default' batch 0 (1 tests)...
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [ ]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: [+]
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1 GAME TESTS COMPLETE IN 965.2 ms ======================
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+[10:29:27] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[10:29:27] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[10:29:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[10:29:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[10:29:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[10:29:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[10:29:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[10:29:29] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798626548560.json
+
+BUILD SUCCESSFUL in 22s
+4 actionable tasks: 3 executed, 1 from cache
