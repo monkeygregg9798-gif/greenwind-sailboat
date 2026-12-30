@@ -10,6 +10,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.pig.Pig;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -22,7 +23,11 @@ public final class SelfTest {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     public SelfTest(FMLJavaModLoadingContext context) {
-        ServerStartedEvent.BUS.addListener((ServerStartedEvent event) -> run(event.getServer()));
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            ClientCheck.init();
+        } else {
+            ServerStartedEvent.BUS.addListener((ServerStartedEvent event) -> run(event.getServer()));
+        }
     }
 
     private static void run(MinecraftServer server) {

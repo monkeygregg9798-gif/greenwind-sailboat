@@ -35,17 +35,51 @@ jobs:
             echo "The server reported a problem with the mod"; exit 1
           fi
 
-      # Opens the game client on a virtual screen to load the models, textures and boat renderer.
+      # Plays the mod in the real game client on a virtual screen.
       - name: Game client check
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           SDL_VIDEO_FORCE_EGL: '1'
         run: |
           sudo apt-get update -q >/dev/null
-          sudo apt-get install -yq xvfb libgl1-mesa-dri libegl1 libegl-mesa0 libopenal1 >/dev/null 2>&1
-          timeout 300 xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" gradle runClient --no-configuration-cache > client.log 2>&1 || true
+          sudo apt-get install -yq xvfb libgl1-mesa-dri libegl1 libegl-mesa0 libopenal1 imagemagick >/dev/null 2>&1
+          mkdir -p shots run
+          printf 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:6\nsimulationDistance:5\n' > run/options.txt
+          cat > client-check.sh <<'SCRIPT'
+          gradle runClient --no-configuration-cache > client.log 2>&1 &
+          game=$!
+          taken=""
+          while kill -0 $game 2>/dev/null; do
+            for name in driving side; do
+              case " $taken " in *" $name "*) continue;; esac
+              if grep -q "GREENWIND CLIENT SHOT $name" client.log; then
+                sleep 1; import -window root "shots/$name.png"; taken="$taken $name"
+              fi
+            done
+            sleep 1
+          done
+          SCRIPT
+          timeout 600 xvfb-run -a -s "-screen 0 854x480x24 +extension GLX +render -noreset" bash client-check.sh || true
           echo "----- client log -----"
-          grep -nE "greenwind|/ERROR\]|/FATAL\]|Exception|Reloading ResourceManager|textures/atlas/blocks|Sound engine started|Backend|OpenGL" client.log | head -80 || true
+          grep -nE "GREENWIND|greenwind|/FATAL\]|Crash|Exception in|Reported exception" client.log | head -60 || true
+          grep -q "GREENWIND CLIENT PASS" client.log
+          if grep -E "Missing block model: greenwind|Missing textures.*greenwind|GREENWIND CLIENT FAIL" client.log; then exit 1; fi
+
+      - name: Keep screenshots and logs
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/report"
+          cp shots/*.png client.log server.log "$RUNNER_TEMP/report/" 2>/dev/null || true
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git stash push -q --include-untracked -- ':!dist' || true
+          git checkout -q --force --orphan report
+          git rm -rqf . || true
+          cp "$RUNNER_TEMP"/report/* .
+          git add -f ./*.png ./*.log 2>/dev/null || git add -f ./*.log
+          git commit -qm "Latest test report"
+          git push -qf origin report
+          git checkout -q --force "$GITHUB_SHA"
 
       - uses: actions/upload-artifact@v4
         with:
