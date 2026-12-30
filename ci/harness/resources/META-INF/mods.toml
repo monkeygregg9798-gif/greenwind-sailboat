@@ -1,0 +1,15 @@
+modLoader="javafml"
+loaderVersion="[68,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="greenwind_selftest"
+version="1.0.0"
+displayName="Greenwind build check"
+
+[[dependencies.greenwind_selftest]]
+    modId="greenwind_sailboat"
+    mandatory=true
+    versionRange="[1.0.0,)"
+    ordering="AFTER"
+    side="BOTH"

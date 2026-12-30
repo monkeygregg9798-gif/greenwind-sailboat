@@ -32,6 +32,8 @@ repositories {
 dependencies {
     implementation minecraft.dependency('net.minecraftforge:forge:26.4.1-68.0.2')
     annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
+    // Only used by the build checks, which compile a small test add-on against the finished jar.
+    compileOnly fileTree(dir: 'run/mods', include: '*.jar')
 }
 
 tasks.withType(JavaCompile).configureEach {

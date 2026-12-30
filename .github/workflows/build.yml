@@ -15,27 +15,53 @@ jobs:
         with:
           gradle-version: '9.7.1'
       - run: gradle build --no-configuration-cache
-      # Starts the mod on a game-test server, which runs as a dedicated server.
+
+      # From here on the finished jar is tested the way players use it: dropped into a mods folder.
+      # The source code is swapped out for a small test add-on so only the jar provides the boat.
+      - name: Put the finished jar in a mods folder
+        run: |
+          mkdir -p dist run/mods
+          cp build/libs/*.jar dist/
+          cp dist/*.jar run/mods/
+          rm -rf src/main
+          cp -r ci/harness src/main
+
       - name: Dedicated server check
         run: |
           set -o pipefail
           timeout 600 gradle runGameTestServer --no-configuration-cache 2>&1 | tee server.log
-          if grep -E "Missing (data|resource) pack mod:greenwind|Missing metadata in pack mod:greenwind|(ERROR|Couldn't|Failed).*greenwind" server.log; then
+          grep "GREENWIND SELFTEST PASS" server.log
+          if grep -E "GREENWIND SELFTEST FAIL|Missing (data|resource) pack mod:greenwind|Missing metadata in pack mod:greenwind|(ERROR|Couldn't|Failed).*greenwind" server.log; then
             echo "The server reported a problem with the mod"; exit 1
           fi
+
       # Opens the game client on a virtual screen to load the models, textures and boat renderer.
       - name: Game client check
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          SDL_VIDEO_FORCE_EGL: '1'
         run: |
-          sudo apt-get update -q
-          sudo apt-get install -yq xvfb libgl1-mesa-dri mesa-vulkan-drivers libopenal1 >/dev/null
-          timeout 420 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClient --no-configuration-cache > client.log 2>&1 || true
+          sudo apt-get update -q >/dev/null
+          sudo apt-get install -yq xvfb libgl1-mesa-dri libegl1 libegl-mesa0 libopenal1 >/dev/null 2>&1
+          timeout 300 xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" gradle runClient --no-configuration-cache > client.log 2>&1 || true
           echo "----- client log -----"
-          grep -nE "greenwind|/ERROR\]|/FATAL\]|Exception|Reloading ResourceManager|textures/atlas/blocks|Sound engine started|Backend library|OpenGL|Vulkan" client.log | head -80 || true
+          grep -nE "greenwind|/ERROR\]|/FATAL\]|Exception|Reloading ResourceManager|textures/atlas/blocks|Sound engine started|Backend|OpenGL" client.log | head -80 || true
+
       - uses: actions/upload-artifact@v4
         with:
           name: greenwind-sailboat-forge
-          path: build/libs/*.jar
-      - name: Publish the jar as a download
+          path: dist/*.jar
+      - name: Publish the jar
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "build-${{ github.run_number }}" build/libs/*.jar --title "Greenwind Sailboat (build ${{ github.run_number }})" --notes "Minecraft Forge 26.4.1. Put the jar in the mods folder on the server and on every player's game."
+        run: |
+          gh release create "build-${{ github.run_number }}" dist/*.jar --title "Greenwind Sailboat (build ${{ github.run_number }})" --notes "Minecraft Forge 26.4.1. Put the jar in the mods folder on the server and on every player's game."
+          cp dist/*.jar "$RUNNER_TEMP/"
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --force --orphan download
+          git rm -rqf .
+          cp "$RUNNER_TEMP"/*.jar .
+          git add ./*.jar
+          git commit -qm "Latest tested jar"
+          git push -f origin download
