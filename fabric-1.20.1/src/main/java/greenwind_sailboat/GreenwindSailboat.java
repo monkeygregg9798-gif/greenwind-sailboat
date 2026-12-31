@@ -30,7 +30,8 @@ public final class GreenwindSailboat implements ModInitializer {
         SAILBOAT = Registry.register(BuiltInRegistries.ENTITY_TYPE, id("greenwind_sailboat"),
                 // Fabric's builder, so the server log doesn't report a missing "data fixer" for the boat.
                 FabricEntityTypeBuilder.<SailboatEntity>create(MobCategory.MISC, SailboatEntity::new)
-                        .dimensions(EntityDimensions.scalable(2.2F, 1.0F))
+                        // A boat floats with 65% of this height under water; 0.6 keeps the deck dry.
+                        .dimensions(EntityDimensions.scalable(2.2F, 0.6F))
                         .trackRangeChunks(10)
                         .trackedUpdateRate(2)
                         .build());

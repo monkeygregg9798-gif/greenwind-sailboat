@@ -65,7 +65,7 @@ public final class SelfTest implements FabricGameTest {
         helper.runAfterDelay(80, () -> {
             check(boat.isAlive() && boat.getPassengers().size() == 4, "stays afloat with four aboard");
             double depth = boat.getY() - helper.absolutePos(new BlockPos(4, 2, 4)).getY();
-            check(depth > 0.0 && depth < 1.2, "floats at the water line (" + depth + ")");
+            check(depth > 0.4 && depth < 0.65, "floats at the water line (" + depth + ")");
             boat.hurt(level.damageSources().generic(), 1000.0F);
             check(!boat.isAlive(), "can be broken");
             boolean dropped = !level.getEntitiesOfClass(ItemEntity.class, boat.getBoundingBox().inflate(4.0),
