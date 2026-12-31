@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "greenwind_sailboat",
+  "version": "${version}",
+  "name": "Greenwind Sailboat",
+  "description": "A four-passenger sailboat with wind. Install on both the server and every player's game.",
+  "authors": ["gregg3g using CreativeMode.net"],
+  "license": "All Rights Reserved",
+  "icon": "assets/greenwind_sailboat/textures/item/greenwind_sailboat.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["greenwind_sailboat.GreenwindSailboat"],
+    "client": ["greenwind_sailboat.GreenwindSailboatClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}

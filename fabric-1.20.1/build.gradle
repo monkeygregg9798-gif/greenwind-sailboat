@@ -1,0 +1,61 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.17-SNAPSHOT'
+}
+
+version = '1.0.0'
+base.archivesName = 'greenwind-sailboat-fabric-1.20.1'
+
+def fabricApi = 'net.fabricmc.fabric-api:fabric-api:0.92.12+1.20.1'
+def loader = '0.18.4'
+
+// A test-only mod that checks the real one. It is never part of the jar people install.
+sourceSets {
+    testmod {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+    }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader}"
+    modImplementation fabricApi
+    productionRuntimeMods fabricApi
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+def testmodJar = tasks.register('testmodJar', Jar) {
+    from sourceSets.testmod.output
+    archiveClassifier = 'testmod-dev'
+    destinationDirectory = layout.buildDirectory.dir('testmod')
+}
+
+def remapTestmodJar = tasks.register('remapTestmodJar', net.fabricmc.loom.task.RemapJarTask) {
+    inputFile = testmodJar.flatMap { it.archiveFile }
+    archiveClassifier = 'testmod'
+    destinationDirectory = layout.buildDirectory.dir('testmod')
+    classpath.from(sourceSets.testmod.compileClasspath)
+    addNestedDependencies = false
+}
+
+// These start the game the way players do: the finished jar in a normal Fabric install.
+tasks.register('prodServer', net.fabricmc.loom.task.prod.ServerProductionRunTask) {
+    installerVersion = '1.0.1'
+    mods.from remapTestmodJar
+    jvmArgs.add('-Dfabric-api.gametest=true')
+    runDir = file('run/server')
+}
+
+tasks.register('prodClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    mods.from remapTestmodJar
+    useXVFB = false
+    runDir = file('run/client')
+}

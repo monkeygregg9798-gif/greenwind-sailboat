@@ -1,0 +1,87 @@
+name: fabric-1.20.1
+on:
+  push:
+    paths: ['fabric-1.20.1/**', '.github/workflows/fabric.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: fabric-1.20.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: |
+            17
+            25
+          distribution: temurin
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.7.1'
+      - run: gradle build
+
+      # Both checks start a normal Fabric install with the finished jar as a mod.
+      - name: Dedicated server check
+        run: |
+          set -o pipefail
+          timeout 900 gradle prodServer 2>&1 | tee server.log
+          grep "GREENWIND SELFTEST PASS" server.log
+          if grep -E "GREENWIND SELFTEST FAIL|(ERROR|Couldn't|Failed|Missing).*greenwind_sailboat" server.log; then
+            echo "The server reported a problem with the mod"; exit 1
+          fi
+
+      - name: Game client check
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          sudo apt-get update -q >/dev/null
+          sudo apt-get install -yq xvfb libgl1-mesa-dri libopenal1 imagemagick >/dev/null 2>&1
+          mkdir -p shots run/client
+          printf 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:6\nsimulationDistance:5\n' > run/client/options.txt
+          cat > client-check.sh <<'SCRIPT'
+          gradle prodClient > client.log 2>&1 &
+          game=$!
+          taken=""
+          while kill -0 $game 2>/dev/null; do
+            for name in driving side; do
+              case " $taken " in *" $name "*) continue;; esac
+              if grep -q "GREENWIND CLIENT SHOT $name" client.log; then
+                sleep 1; import -window root "shots/$name.png"; taken="$taken $name"
+              fi
+            done
+            sleep 1
+          done
+          SCRIPT
+          timeout 900 xvfb-run -a -s "-screen 0 854x480x24 +extension GLX +render -noreset" bash client-check.sh || true
+          echo "----- client log -----"
+          grep -nE "GREENWIND|greenwind|/FATAL\]|Crash|Exception in|Reported exception" client.log | head -60 || true
+          grep -q "GREENWIND CLIENT PASS" client.log
+          if grep -E "(Unable to load model|Missing textures|missing model).*greenwind_sailboat|GREENWIND CLIENT FAIL" client.log; then exit 1; fi
+
+      - name: Keep screenshots and logs
+        if: always()
+        run: |
+          out="$RUNNER_TEMP/report"; mkdir -p "$out"
+          cp shots/*.png client.log server.log "$out/" 2>/dev/null || true
+          cd "$out"
+          git init -q && git checkout -qb report-fabric && git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Latest test report" || exit 0
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" report-fabric
+
+      # Only reached when every check passed.
+      - name: Publish the jar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jar=$(ls build/libs/*.jar | grep -v sources)
+          gh release create "fabric-${{ github.run_number }}" "$jar" --latest=false --target "$GITHUB_SHA" \
+            --title "Fabric 1.20.1 build ${{ github.run_number }}" --notes "Put this jar and Fabric API in the mods folder."
+          out="$RUNNER_TEMP/download"; mkdir -p "$out"; cp "$jar" "$out/"
+          cd "$out"
+          git init -q && git checkout -qb download-fabric && git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Latest jar"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" download-fabric

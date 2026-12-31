@@ -1,0 +1,41 @@
+package greenwind_sailboat;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+
+public final class GreenwindSailboat implements ModInitializer {
+    public static final String MOD_ID = "greenwind_sailboat";
+
+    public static EntityType<SailboatEntity> SAILBOAT;
+    public static Item SAILBOAT_ITEM;
+    public static SoundEvent LIGHT_WIND_OCEAN;
+
+    public static ResourceLocation id(String path) {
+        return new ResourceLocation(MOD_ID, path);
+    }
+
+    @Override
+    public void onInitialize() {
+        ModelParts.register();
+        SAILBOAT = Registry.register(BuiltInRegistries.ENTITY_TYPE, id("greenwind_sailboat"),
+                EntityType.Builder.<SailboatEntity>of(SailboatEntity::new, MobCategory.MISC)
+                        .sized(2.2F, 1.0F)
+                        .clientTrackingRange(10)
+                        .updateInterval(2)
+                        .build("greenwind_sailboat"));
+        SAILBOAT_ITEM = Registry.register(BuiltInRegistries.ITEM, id("greenwind_sailboat"),
+                new SailboatItem(new Item.Properties().stacksTo(1)));
+        LIGHT_WIND_OCEAN = Registry.register(BuiltInRegistries.SOUND_EVENT, id("light_wind_ocean"),
+                SoundEvent.createVariableRangeEvent(id("light_wind_ocean")));
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+                .register(entries -> entries.accept(SAILBOAT_ITEM));
+    }
+}

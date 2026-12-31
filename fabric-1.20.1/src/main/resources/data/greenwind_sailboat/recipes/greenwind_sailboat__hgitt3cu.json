@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["ABA", "AAA", " C "],
+  "key": {
+    "A": { "tag": "minecraft:planks" },
+    "B": { "item": "minecraft:white_wool" },
+    "C": { "item": "minecraft:oak_boat" }
+  },
+  "result": { "item": "greenwind_sailboat:greenwind_sailboat" }
+}

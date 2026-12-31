@@ -1,0 +1,11 @@
+{
+    "light_wind_ocean": {
+        "category": "ambient",
+        "sounds": [
+            {
+                "name": "greenwind_sailboat:light_wind_ocean",
+                "stream": true
+            }
+        ]
+    }
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "greenwind_selftest",
+  "version": "1.0.0",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["greenwind_selftest.SelfTest"],
+    "client": ["greenwind_selftest.ClientCheck"]
+  },
+  "depends": { "greenwind_sailboat": "*", "fabric-api": "*" }
+}
