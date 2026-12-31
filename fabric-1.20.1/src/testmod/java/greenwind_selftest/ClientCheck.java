@@ -180,5 +180,4 @@ public final class ClientCheck implements ClientModInitializer {
         player.teleportTo(stand.getX() + 0.5, stand.getY() + 1.0, stand.getZ() + 0.5);
     }
 
-    private ClientCheck() {}
 }
