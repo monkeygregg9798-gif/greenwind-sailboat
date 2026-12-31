@@ -28,7 +28,8 @@ public final class SailboatItem extends Item {
         }
 
         SailboatEntity boat = new SailboatEntity(GreenwindSailboat.SAILBOAT, level);
-        boat.setPos(hit.getLocation().x, hit.getBlockPos().getY() + 1.0, hit.getLocation().z);
+        // On the water surface, as vanilla does it. Any higher and someone standing close can block placing.
+        boat.setPos(hit.getLocation().x, hit.getLocation().y, hit.getLocation().z);
         boat.setYRot(player.getYRot());
         if (!level.noCollision(boat, boat.getBoundingBox())) {
             return InteractionResultHolder.fail(stack);
